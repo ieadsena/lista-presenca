@@ -3,8 +3,7 @@
 ========================================================= */
 
 const URL_SCRIPT =
-    "https://script.google.com/macros/s/AKfycbxlO4hbKNwIdYxEsa--1x0T_BNVAHAWFoVNaw3ER7Cl3990sfzSkP2IbCX7zS58Hv1QxQ/exec";
-
+    "https://script.google.com/macros/s/AKfycbwAtrh-WFQsYVmE5GGsk47TCZW6gYYU3pqpkixkZGnT6YdWhzrWqAW2FQyL9RBGgENYLA/exec
 const MAX_SUGESTOES = 6;
 
 
