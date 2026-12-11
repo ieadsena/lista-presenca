@@ -4,19 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#07110f">
-  <meta
-    name="description"
-    content="Lista de presença — Assembleia de Deus Sena Madureira."
-  >
+  <meta name="description" content="Lista de presença — Assembleia de Deus Sena Madureira.">
 
   <title>Lista de Presença | Assembleia de Deus</title>
 
   <!-- Fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
     rel="stylesheet"
@@ -24,244 +19,123 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="busca.css">
 </head>
 
 <body>
 
-  <!-- =====================================================
-       FUNDO
-       ===================================================== -->
-
+  <!-- FUNDO -->
   <div class="background" aria-hidden="true">
-
     <div class="glow glow-1"></div>
-
     <div class="glow glow-2"></div>
-
     <div class="grid"></div>
-
   </div>
 
-
-  <!-- =====================================================
-       PÁGINA
-       ===================================================== -->
-
+  <!-- PÁGINA -->
   <main class="page">
 
     <section class="presence-card" aria-labelledby="titulo">
 
-      <!-- Linha dourada no topo -->
-
       <div class="top-line"></div>
 
-
-      <!-- =================================================
-           LOGO
-           ================================================= -->
-
+      <!-- LOGO -->
       <header class="brand">
-
         <div class="logo-wrap">
-
-          <img
-            src="logo.png"
-            alt="Assembleia de Deus Sena Madureira — 95 anos"
-            class="logo"
-          >
-
+          <img src="logo.png" alt="Assembleia de Deus Sena Madureira — 95 anos" class="logo">
         </div>
-
-
-        <!-- Selo 95 anos -->
-
         <div class="event-badge">
-
           <span class="badge-dot"></span>
-
           95 anos de história
-
         </div>
-
       </header>
 
-
-      <!-- =================================================
-           TÍTULO
-           ================================================= -->
-
+      <!-- TÍTULO -->
       <div class="heading">
-
-        <span class="eyebrow">
-       
-        </span>
-
-        <h1 id="titulo">
-          Lista de presença
-        </h1>
-
-        
+        <h1 id="titulo">Lista de presença</h1>
       </div>
 
-
-      <!-- =================================================
-           FORMULÁRIO
-           ================================================= -->
-
+      <!-- FORMULÁRIO -->
       <form id="formPresenca" novalidate>
 
-        <div class="field">
+        <!-- 1. Busca pelo nome -->
+        <div class="field" id="campoBusca">
 
-          <label for="nome">
-            Nome completo
-          </label>
-
+          <label for="nome">Nome do obreiro</label>
 
           <div class="input-wrap">
-
-            <!-- Ícone -->
-
-            <svg
-              class="input-icon"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
-              <path
-                d="M20 21a8 8 0 0 0-16 0"
-              />
-
-              <path
-                d="M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"
-              />
-
+            <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0" />
+              <path d="M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" />
             </svg>
-
 
             <input
               type="text"
               id="nome"
               name="nome"
-              placeholder="Digite seu nome completo"
-              autocomplete="name"
+              placeholder="Comece a digitar seu nome"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
               maxlength="120"
-              required
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="sugestoes"
+              aria-expanded="false"
             >
-
           </div>
+
+          <ul id="sugestoes" class="sugestoes" role="listbox" hidden></ul>
 
         </div>
 
+        <!-- 2. Obreiro escolhido -->
+        <div id="selecionado" class="selecionado" hidden>
+          <span class="selecionado-rotulo">Você é</span>
+          <strong id="selNome" class="selecionado-nome"></strong>
+          <span id="selMinisterio" class="selecionado-ministerio"></span>
+          <button type="button" id="trocar" class="trocar">Não sou eu</button>
+        </div>
 
-        <!-- =================================================
-             BOTÃO
-             ================================================= -->
-
-        <button
-          type="submit"
-          id="botao"
-        >
-
+        <!-- BOTÃO -->
+        <button type="submit" id="botao" disabled>
           <span class="button-content">
-
-            <span id="textoBotao">
-              Marcar presença
-            </span>
-
-
-            <svg
-              class="arrow"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-
+            <span id="textoBotao">Confirmar presença</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h13" />
-
               <path d="M13 6l6 6-6 6" />
-
             </svg>
-
           </span>
-
-
-          <!-- Loading -->
-
-          <span
-            class="spinner"
-            aria-hidden="true"
-          ></span>
-
+          <span class="spinner" aria-hidden="true"></span>
         </button>
 
       </form>
 
+      <!-- MENSAGEM -->
+      <div id="mensagem" aria-live="polite" role="status"></div>
 
-      <!-- =================================================
-           MENSAGEM
-           ================================================= -->
-
-      <div
-        id="mensagem"
-        aria-live="polite"
-        role="status"
-      ></div>
-
-
-      <!-- =================================================
-           AVISO
-           ================================================= -->
-
+      <!-- AVISO -->
       <div class="bottom-note">
-
         <span class="check-circle">
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m7 12 3.2 3.2L17 8.5" />
-
           </svg>
-
         </span>
-
-        <span>
-          Leva apenas alguns segundos
-        </span>
-
+        <span>Leva apenas alguns segundos</span>
       </div>
 
-
-      <!-- =================================================
-           RODAPÉ
-           ================================================= -->
-
+      <!-- RODAPÉ -->
       <footer>
-
-        <span>
-          Assembleia de Deus
-        </span>
-
-        <span class="footer-separator">
-          •
-        </span>
-
-        <span>
-          Sena Madureira
-        </span>
-
+        <span>Assembleia de Deus</span>
+        <span class="footer-separator">•</span>
+        <span>Sena Madureira</span>
       </footer>
 
     </section>
 
   </main>
 
-
-  <!-- =====================================================
-       JAVASCRIPT
-       ===================================================== -->
-
+  <!-- JAVASCRIPT (a lista precisa vir antes do script) -->
+  <script src="obreiros.js"></script>
   <script src="script.js"></script>
 
 </body>
