@@ -1,0 +1,135 @@
+/* =========================================================
+   BUSCA DE OBREIRO + CARTÃO DE CONFIRMAÇÃO
+   Ajuste as 4 cores abaixo para combinar com o seu style.css
+========================================================= */
+
+:root {
+  --busca-fundo:  #0d1c18;
+  --busca-borda:  rgba(212, 175, 90, 0.28);
+  --busca-texto:  #eef3f0;
+  --busca-suave:  #9fb3ab;
+  --busca-ouro:   #d4af5a;
+}
+
+#campoBusca {
+  position: relative;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Lista de sugestões */
+
+.sugestoes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 290px;
+  overflow-y: auto;
+  background: var(--busca-fundo);
+  border: 1px solid var(--busca-borda);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.sugestao {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sugestao:hover,
+.sugestao.ativa {
+  background: rgba(212, 175, 90, 0.12);
+}
+
+.sugestao-nome {
+  color: var(--busca-texto);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.sugestao-ministerio {
+  color: var(--busca-ouro);
+  font-size: 0.8rem;
+}
+
+.sugestao-vazia {
+  padding: 12px;
+  color: var(--busca-suave);
+  font-size: 0.9rem;
+}
+
+/* Cartão do obreiro escolhido */
+
+.selecionado {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid var(--busca-borda);
+  border-radius: 16px;
+  background: rgba(212, 175, 90, 0.07);
+  animation: aparecer 0.25s ease-out;
+}
+
+.selecionado-rotulo {
+  color: var(--busca-suave);
+  font-size: 0.85rem;
+}
+
+.selecionado-nome {
+  color: var(--busca-texto);
+  font-family: "Outfit", "DM Sans", system-ui, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.selecionado-ministerio {
+  color: var(--busca-ouro);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.trocar {
+  justify-self: center;
+  margin-top: 8px;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  color: var(--busca-suave);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.trocar:hover,
+.trocar:focus-visible {
+  color: var(--busca-texto);
+}
+
+#botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selecionado { animation: none; }
+}
